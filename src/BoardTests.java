@@ -107,7 +107,6 @@ public class BoardTests {
         check(c.hamming() == 2 && c.manhattan() == 2, "2x2 board 0 1 / 3 2: hamming and manhattan should both be 2, "
                 + "got " + c.hamming() + " and " + c.manhattan());
     }
-
     static void test4x4Distances() {
         Board a = board(1, 2, 3, 4, 5, 6, 7, 8, 14, 13, 0, 10, 9, 15, 12, 11);
         check(a.hamming() == 7, "4x4 board A: hamming() should be 7 but was " + a.hamming());

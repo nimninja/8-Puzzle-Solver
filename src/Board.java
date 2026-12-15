@@ -30,19 +30,19 @@ public class Board {
         hamming = 0;
         manhattan = 0;
         this.tiles = new int[n][n];
+
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
-                int corrow = (tiles[i][j] - j)/3;
-                int corcol = (tiles[i][j]-3*i);
+                int corrow = (tiles[i][j] - 1)/n;
+                int corcol = (tiles[i][j]-1) % n;
                 this.tiles[i][j] = tiles[i][j];
-                if (tiles[i][j] != 0 && tiles[i][j] != i*3+j+1) {
+                if (tiles[i][j] != 0 && tiles[i][j] != i*n+j+1) {
                     hamming++;
-                    System.out.println(tiles[i][j]);
-                    System.out.println(i+ " " + j);
                     manhattan += Math.abs(i - corrow) + Math.abs(j - corcol);
                 }
             }
         }
+        System.out.println(toString());
     }
 
     /** n, then the n rows of tiles (0 for the blank). Example for a 3-by-3 board:
@@ -55,7 +55,14 @@ public class Board {
     public String toString() {
         // TODO (Step B1): build the string with a StringBuilder.
         //                 Tip: String.format("%2d ", tile) lines the numbers up.
-        return "";
+        String str = Integer.toString(n) + "\n";
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                str += (tiles[i][j] + " ");
+            }
+            str += ("\n");
+        }
+        return str;
     }
 
     /** The board size n. */
@@ -75,7 +82,7 @@ public class Board {
 
     /** Is this the goal board? */
     public boolean isGoal() {
-        return false;   // TODO (Step B3). Hint: which distance is 0 exactly at the goal?
+        return hamming == 0;
     }
 
     /** Same size and the same tile in every position? */
@@ -86,8 +93,11 @@ public class Board {
         //   2. if y is null, or y.getClass() != this.getClass(), return false
         //   3. cast y to a Board; different n means not equal
         //   4. compare every tile
+        if (y == this) {return true;}
+        if
         return false;
     }
+    +
 
     /** Every board one move away: 2, 3 or 4 boards depending on where the blank is. */
     public Iterable<Board> neighbors() {
